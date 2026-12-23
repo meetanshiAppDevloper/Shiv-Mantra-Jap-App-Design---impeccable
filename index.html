@@ -1,0 +1,2002 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shiv Mantra 108 Jap — Kailash &amp; Copper UI/UX System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Eczar:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ========================================================================
+       1. DESIGN TOKENS — KAILASH TWILIGHT & SACRED COPPER
+       ======================================================================== */
+    :root {
+      /* Light Mode: Warm Limestone & Burnt Copper */
+      --bg-canvas: #EDE6DC;
+      --bg-page: #FBF7F2;
+      --bg-surface: #FFFFFF;
+      --bg-surface-alt: #F3ECE3;
+      --bg-elevated: #FFFDF9;
+
+      --text-primary: #1C1714;
+      --text-secondary: #5C5149;
+      --text-muted: #8A7D73;
+      --text-on-accent: #FFFBF7;
+
+      --accent-primary: #B84A24;      /* Sacred Copper / Kumkum */
+      --accent-primary-hover: #9E3C1A;
+      --accent-soft: #F7E5DD;
+      --accent-secondary: #1E3A5F;    /* Neelkanth Indigo */
+      --accent-secondary-soft: #E5ECF4;
+      --accent-brass: #C68B2C;        /* Temple Brass / Streak */
+      --accent-brass-soft: #F8EEDB;
+
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --success: #2A6F4E;
+      --success-soft: #E3F1EA;
+
+      --border-hairline: rgba(28, 23, 20, 0.08);
+      --border-strong: rgba(28, 23, 20, 0.16);
+
+      --shadow-phone: 0 28px 64px -16px rgba(28, 23, 20, 0.18), 0 0 0 1px rgba(28, 23, 20, 0.08);
+      --shadow-float: 0 12px 28px -8px rgba(184, 74, 36, 0.24);
+      --shadow-soft: 0 4px 14px -2px rgba(28, 23, 20, 0.06);
+
+      --radius-card: 16px;
+      --radius-btn: 14px;
+      --radius-input: 12px;
+      --radius-pill: 999px;
+
+      --font-display: 'Eczar', 'Noto Sans Devanagari', 'Noto Sans Gujarati', serif;
+      --font-ui: 'Manrope', 'Noto Sans Devanagari', 'Noto Sans Gujarati', sans-serif;
+    }
+
+    [data-theme="dark"] {
+      /* Dark Mode: Brahma Muhurta Indigo & Diya Amber */
+      --bg-canvas: #06080D;
+      --bg-page: #0B0F17;
+      --bg-surface: #131A26;
+      --bg-surface-alt: #1A2333;
+      --bg-elevated: #1F2A3D;
+
+      --text-primary: #F5F2EC;
+      --text-secondary: #A9B4C4;
+      --text-muted: #6E7B8F;
+      --text-on-accent: #18100A;
+
+      --accent-primary: #E88D4F;      /* Warm Diya Amber */
+      --accent-primary-hover: #F29F67;
+      --accent-soft: rgba(232, 141, 79, 0.16);
+      --accent-secondary: #7CA5D8;    /* Moonlight Indigo */
+      --accent-secondary-soft: rgba(124, 165, 216, 0.14);
+      --accent-brass: #E5B55C;
+      --accent-brass-soft: rgba(229, 181, 92, 0.15);
+
+      --danger: #F87171;
+      --danger-soft: rgba(248, 113, 113, 0.15);
+      --success: #5EC28F;
+      --success-soft: rgba(94, 194, 143, 0.15);
+
+      --border-hairline: rgba(245, 242, 236, 0.08);
+      --border-strong: rgba(245, 242, 236, 0.16);
+
+      --shadow-phone: 0 32px 72px -12px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.09);
+      --shadow-float: 0 12px 28px -8px rgba(232, 141, 79, 0.28);
+      --shadow-soft: 0 6px 18px -4px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-primary);
+    }
+
+    ::selection {
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+    }
+
+    body {
+      font-family: var(--font-ui);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-canvas); }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+    /* ========================================================================
+       2. TOP BAR & NAVIGATION SHELL
+       ======================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--accent-primary);
+      color: var(--text-on-accent);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      background: var(--bg-surface-alt);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+      background: var(--bg-surface);
+    }
+
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      border-color: var(--accent-primary);
+      transform: translateY(-1px);
+    }
+
+    /* ========================================================================
+       3. PAGE CONTAINER & SECTION RHYTHM
+       ======================================================================== */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 40px 28px 96px;
+    }
+
+    .intro-banner {
+      background: var(--bg-surface);
+      border-radius: 20px;
+      padding: 36px 40px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 56px;
+    }
+
+    .intro-banner h1 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.6vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    .intro-banner p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      max-width: 62ch;
+    }
+
+    .spec-pills {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .spec-box {
+      background: var(--bg-surface-alt);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .spec-box .lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .spec-box .val {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .section-head {
+      margin-top: 64px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      color: var(--text-secondary);
+      font-size: 14px;
+      max-width: 60ch;
+    }
+
+    /* ========================================================================
+       4. COLOR PALETTE & TYPOGRAPHY SYSTEM
+       ======================================================================== */
+    .token-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .swatch-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      transition: transform 0.18s ease;
+    }
+
+    .swatch-card:hover { transform: translateY(-3px); }
+
+    .swatch-color {
+      height: 88px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 10px 12px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .swatch-meta {
+      padding: 12px 14px;
+    }
+
+    .swatch-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .swatch-role {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .swatch-hex {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: var(--accent-primary);
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    /* Typography Showcase */
+    .type-panel {
+      background: var(--bg-surface);
+      border-radius: var(--radius-card);
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: 20px;
+    }
+
+    .type-row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 20px;
+      align-items: baseline;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .type-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .type-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .type-meta strong {
+      display: block;
+      color: var(--text-primary);
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
+    /* ========================================================================
+       5. NEW BUTTON COMPONENTS SHOWCASE
+       ======================================================================== */
+    .components-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .comp-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-card);
+      padding: 22px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .comp-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .comp-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: -8px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Button Tokens */
+    .u-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 14px;
+      border-radius: var(--radius-btn);
+      padding: 12px 20px;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+      text-decoration: none;
+      line-height: 1;
+    }
+
+    .u-btn:active { transform: scale(0.97); }
+
+    .u-btn-primary {
+      background: var(--accent-primary);
+      color: var(--text-on-accent);
+      box-shadow: var(--shadow-float);
+    }
+    .u-btn-primary:hover { background: var(--accent-primary-hover); }
+
+    .u-btn-indigo {
+      background: var(--accent-secondary);
+      color: #FFFFFF;
+    }
+
+    .u-btn-tonal {
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+    }
+
+    .u-btn-brass-outline {
+      background: transparent;
+      color: var(--accent-brass);
+      border-color: var(--accent-brass);
+    }
+
+    .u-btn-ghost {
+      background: var(--bg-surface-alt);
+      color: var(--text-primary);
+    }
+
+    .u-btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .u-btn-pill {
+      border-radius: var(--radius-pill);
+      padding: 10px 18px;
+      font-size: 13px;
+    }
+
+    .u-btn-icon {
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border-radius: 12px;
+      background: var(--bg-surface-alt);
+      color: var(--text-primary);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .u-btn-disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    /* Segmented Control */
+    .seg-control {
+      display: inline-flex;
+      background: var(--bg-surface-alt);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .seg-item {
+      flex: 1;
+      text-align: center;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 9px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      font-family: var(--font-ui);
+    }
+
+    .seg-item.active {
+      background: var(--bg-surface);
+      color: var(--accent-primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    /* ========================================================================
+       6. MOBILE SCREEN FRAMES GRID (390 x 844)
+       ======================================================================== */
+    .screens-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 40px 28px;
+      justify-items: center;
+    }
+
+    .screen-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      max-width: 390px;
+    }
+
+    .screen-caption {
+      width: 100%;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 4px;
+    }
+
+    .screen-caption h3 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .screen-caption span {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .phone-frame {
+      width: 375px;
+      height: 780px;
+      background: var(--bg-page);
+      border-radius: 42px;
+      box-shadow: var(--shadow-phone);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border: 6px solid #1E1C1A;
+    }
+
+    [data-theme="dark"] .phone-frame {
+      border-color: #2A3242;
+    }
+
+    /* Dynamic Island / Status Bar */
+    .status-bar {
+      height: 44px;
+      padding: 12px 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+      flex-shrink: 0;
+      z-index: 5;
+    }
+
+    .status-bar.light-text { color: #FFFBF7; }
+
+    .notch-pill {
+      width: 86px;
+      height: 22px;
+      background: #141210;
+      border-radius: 99px;
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .screen-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .screen-body::-webkit-scrollbar { display: none; }
+
+    /* Mobile Bottom Dock */
+    .bottom-dock {
+      margin: 0 14px 14px;
+      padding: 8px 10px;
+      background: var(--bg-surface);
+      border-radius: 22px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-hairline);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .dock-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border-radius: 14px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .dock-item.active {
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+    }
+
+    /* ========================================================================
+       7. SCREEN-SPECIFIC STYLES
+       ======================================================================== */
+    /* Screen 1: Splash */
+    .splash-bg {
+      background: linear-gradient(165deg, #16233B 0%, #211819 58%, #3B1E14 100%);
+      color: #FFFBF7;
+      justify-content: space-between;
+      padding: 0 !important;
+    }
+
+    .splash-art {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 24px;
+    }
+
+    .splash-sheet {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-radius: 28px 28px 0 0;
+      padding: 28px 24px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Screen 2: Language */
+    .lang-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-hairline);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+
+    .lang-card.selected {
+      border-color: var(--accent-primary);
+      background: var(--accent-soft);
+    }
+
+    .lang-glyph {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--bg-surface-alt);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      flex-shrink: 0;
+    }
+
+    .lang-card.selected .lang-glyph {
+      background: var(--accent-primary);
+      color: var(--text-on-accent);
+    }
+
+    /* Screen 3: Home Counter */
+    .home-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .mantra-selector-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      max-width: 210px;
+    }
+
+    .streak-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--accent-brass-soft);
+      color: var(--accent-brass);
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .goal-strip {
+      background: var(--bg-surface);
+      border-radius: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--border-hairline);
+      margin-bottom: 16px;
+    }
+
+    .goal-strip-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      height: 7px;
+      background: var(--bg-surface-alt);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent-primary);
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+
+    .mala-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin: 6px 0;
+    }
+
+    .mala-ring-wrap {
+      position: relative;
+      width: 236px;
+      height: 236px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .mala-center {
+      text-align: center;
+      z-index: 2;
+    }
+
+    .mala-count {
+      font-family: var(--font-display);
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+
+    .mala-mantra-live {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--accent-primary);
+      margin-top: 6px;
+    }
+
+    .tap-pad-btn {
+      width: 100%;
+      padding: 15px;
+      border-radius: 16px;
+      background: var(--accent-primary);
+      color: var(--text-on-accent);
+      border: none;
+      font-family: var(--font-ui);
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow-float);
+      transition: transform 0.1s ease;
+    }
+
+    .tap-pad-btn:active { transform: scale(0.97); }
+
+    /* Screen 4: Mantra Library */
+    .chip-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 8px;
+    }
+
+    .filter-chip {
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .filter-chip.active {
+      background: var(--accent-secondary);
+      color: #FFFFFF;
+      border-color: var(--accent-secondary);
+    }
+
+    .custom-composer {
+      background: var(--bg-surface);
+      border-radius: 16px;
+      padding: 14px;
+      border: 1px solid var(--border-hairline);
+      margin-bottom: 14px;
+    }
+
+    .composer-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .m-input {
+      flex: 1;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-hairline);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .m-input:focus { border-color: var(--accent-primary); }
+
+    .mantra-row-card {
+      background: var(--bg-surface);
+      border-radius: 14px;
+      padding: 13px 14px;
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .mantra-row-card.active {
+      border-color: var(--accent-primary);
+      background: var(--accent-soft);
+    }
+
+    /* Screen 5: Bubble Mode */
+    .bubble-canvas {
+      background: radial-gradient(circle at 50% 25%, #1E2E4A 0%, #0D131F 70%, #070A10 100%);
+      color: #FFFBF7;
+      padding: 12px 16px 16px !important;
+      overflow: hidden !important;
+    }
+
+    .hud-pill {
+      background: rgba(19, 26, 38, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      text-align: center;
+      margin-bottom: 12px;
+      z-index: 4;
+    }
+
+    .hud-val {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      color: #E88D4F;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hud-lbl {
+      font-size: 10px;
+      color: #A9B4C4;
+      font-weight: 600;
+    }
+
+    .orb-field {
+      flex: 1;
+      position: relative;
+    }
+
+    .diya-orb {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, rgba(255, 212, 163, 0.35), rgba(232, 141, 79, 0.28) 55%, rgba(184, 74, 36, 0.45) 100%);
+      border: 1.5px solid rgba(232, 141, 79, 0.65);
+      box-shadow: 0 8px 24px rgba(232, 141, 79, 0.25);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 10px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFBF7;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .diya-orb:active { transform: scale(1.14); opacity: 0.3; }
+
+    /* Screen 6: Stats */
+    .bento-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .metric-tile {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .metric-tile .m-val {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      margin-top: 6px;
+    }
+
+    .metric-tile .m-lbl {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .heatmap-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .heatmap-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .heat-cell {
+      aspect-ratio: 1;
+      border-radius: 6px;
+      background: var(--bg-surface-alt);
+    }
+
+    .heat-1 { background: color-mix(in srgb, var(--accent-primary) 25%, var(--bg-surface-alt)); }
+    .heat-2 { background: color-mix(in srgb, var(--accent-primary) 55%, var(--bg-surface-alt)); }
+    .heat-3 { background: var(--accent-primary); }
+
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      height: 116px;
+      gap: 8px;
+      padding-top: 16px;
+    }
+
+    .bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .bar-fill {
+      width: 100%;
+      border-radius: 6px 6px 3px 3px;
+      background: var(--accent-secondary-soft);
+    }
+
+    .bar-fill.today { background: var(--accent-primary); }
+
+    /* Screen 7: Settings */
+    .settings-group {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .set-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .set-row:last-child { border-bottom: none; }
+
+    .set-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .set-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--bg-surface-alt);
+      color: var(--accent-primary);
+      display: grid;
+      place-items: center;
+    }
+
+    .switch-pill {
+      width: 42px;
+      height: 24px;
+      border-radius: 99px;
+      background: var(--accent-primary);
+      padding: 3px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .switch-knob {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #FFFFFF;
+    }
+
+    /* Screen 9: Bottom Sheet Modal Preview */
+    .sheet-backdrop {
+      flex: 1;
+      background: rgba(11, 15, 23, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 !important;
+    }
+
+    .bottom-sheet {
+      background: var(--bg-surface);
+      border-radius: 26px 26px 0 0;
+      padding: 14px 18px 24px;
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--border-strong);
+      margin: 0 auto 14px;
+    }
+
+    .goal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    .goal-chip {
+      padding: 10px 6px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-hairline);
+      background: var(--bg-surface-alt);
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .goal-chip.selected {
+      border-color: var(--accent-primary);
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+    }
+
+    .toast-copy {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--text-primary);
+      color: var(--bg-surface);
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      z-index: 999;
+    }
+
+    .toast-copy.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .intro-banner { grid-template-columns: 1fr; padding: 24px; }
+      .type-row { grid-template-columns: 1fr; gap: 6px; }
+      .screens-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP STICKY BAR -->
+  <header class="topbar">
+    <div class="brand-lockup">
+      <div class="brand-mark">ॐ</div>
+      <div>
+        <div class="brand-title">Shiv Mantra 108 Jap — Redesign</div>
+        <div class="brand-sub">Kailash Twilight &amp; Sacred Copper Design System</div>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#colors">Colors</a>
+        <a href="#typography">Typography</a>
+        <a href="#buttons">Buttons</a>
+        <a href="#screens">All 9 Screens</a>
+      </nav>
+      <button class="theme-toggle-btn" id="themeBtn" type="button" onclick="toggleTheme()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <span id="themeLabel">Switch to Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- INTRO -->
+    <section class="intro-banner">
+      <div>
+        <h1>A calmer, tactile sacred-stone &amp; copper redesign for daily 108 Jap Sadhana.</h1>
+        <p>
+          Replaces the harsh crimson red and generic cards with a grounded physical world: warm limestone &amp; kumkum copper for daytime practice, and Brahma Muhurta deep indigo &amp; diya amber for pre-dawn or night chanting. Every screen uses a distinct layout engineered for one-handed thumb ergonomics.
+        </p>
+      </div>
+      <div class="spec-pills">
+        <div class="spec-box">
+          <div class="lbl">Color Direction</div>
+          <div class="val">Copper + Neelkanth Indigo</div>
+        </div>
+        <div class="spec-box">
+          <div class="lbl">Font Pairing</div>
+          <div class="val">Eczar + Manrope</div>
+        </div>
+        <div class="spec-box">
+          <div class="lbl">Scripts Supported</div>
+          <div class="val">EN · हिन्दी · ગુજરાતી</div>
+        </div>
+        <div class="spec-box">
+          <div class="lbl">Screen Coverage</div>
+          <div class="val">9 Complete Mobile Views</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. COLOR SYSTEM -->
+    <div class="section-head" id="colors">
+      <div>
+        <h2>Color Palette &amp; Semantic Tokens</h2>
+        <p>Click any swatch to copy its hex value. Toggle Light/Dark in the top bar to inspect both modes.</p>
+      </div>
+    </div>
+
+    <section class="token-grid">
+      <div class="swatch-card" onclick="copyHex('#B84A24')">
+        <div class="swatch-color" style="background:#B84A24; color:#FFFBF7;">Primary Light</div>
+        <div class="swatch-meta">
+          <div class="swatch-name">Sacred Copper</div>
+          <div class="swatch-role">Primary CTA, active ring, tap pad</div>
+          <div class="swatch-hex">#B84A24</div>
+        </div>
+      </div>
+
+      <div class="swatch-card" onclick="copyHex('#E88D4F')">
+        <div class="swatch-color" style="background:#E88D4F; color:#18100A;">Primary Dark</div>
+        <div class="swatch-meta">
+          <div class="swatch-name">Diya Amber</div>
+          <div class="swatch-role">Dark-mode primary accent &amp; glow</div>
+          <div class="swatch-hex">#E88D4F</div>
+        </div>
+      </div>
+
+      <div class="swatch-card" onclick="copyHex('#1E3A5F')">
+        <div class="swatch-color" style="background:#1E3A5F; color:#FFFBF7;">Secondary</div>
+        <div class="swatch-meta">
+          <div class="swatch-name">Neelkanth Indigo</div>
+          <div class="swatch-role">Filter chips, secondary actions</div>
+          <div class="swatch-hex">#1E3A5F</div>
+        </div>
+      </div>
+
+      <div class="swatch-card" onclick="copyHex('#C68B2C')">
+        <div class="swatch-color" style="background:#C68B2C; color:#FFFBF7;">Milestone</div>
+        <div class="swatch-meta">
+          <div class="swatch-name">Temple Brass</div>
+          <div class="swatch-role">Streaks, 108 Mala badges</div>
+          <div class="swatch-hex">#C68B2C</div>
+        </div>
+      </div>
+
+      <div class="swatch-card" onclick="copyHex('#FBF7F2')">
+        <div class="swatch-color" style="background:#FBF7F2; color:#1C1714; border-bottom:1px solid rgba(0,0,0,0.06);">Ground Light</div>
+        <div class="swatch-meta">
+          <div class="swatch-name">Warm Limestone</div>
+          <div class="swatch-role">Light scaffold background</div>
+          <div class="swatch-hex">#FBF7F2</div>
+        </div>
+      </div>
+
+      <div class="swatch-card" onclick="copyHex('#0B0F17')">
+        <div class="swatch-color" style="background:#0B0F17; color:#F5F2EC;">Ground Dark</div>
+        <div class="swatch-meta">
+          <div class="swatch-name">Brahma Muhurta</div>
+          <div class="swatch-role">Dark scaffold background</div>
+          <div class="swatch-hex">#0B0F17</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TYPOGRAPHY -->
+    <div class="section-head" id="typography">
+      <div>
+        <h2>Typography Scale &amp; Multilingual Voice</h2>
+        <p>Eczar brings authentic Devanagari &amp; Latin editorial weight; Manrope keeps numbers and UI labels crisp with tabular numerals.</p>
+      </div>
+    </div>
+
+    <section class="type-panel">
+      <div class="type-row">
+        <div class="type-meta"><strong>Display Counter</strong>Eczar · 56px / 700 · Tabular</div>
+        <div style="font-family:var(--font-display); font-size:48px; font-weight:700; line-height:1; font-variant-numeric:tabular-nums;">108</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><strong>Screen Title</strong>Eczar · 24px / 700 · -0.02em</div>
+        <div style="font-family:var(--font-display); font-size:24px; font-weight:700; letter-spacing:-0.02em;">Begin Your Daily Sadhana</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><strong>Multilingual Mantras</strong>Eczar + Noto Sans HI/GU · 20px</div>
+        <div style="font-family:var(--font-display); font-size:20px; font-weight:600; color:var(--accent-primary);">
+          Om Namah Shivaya · ॐ नमः शिवाय · ૐ નમઃ શિવાય
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><strong>UI Body &amp; Labels</strong>Manrope · 14px / 500 · 1.5</div>
+        <div style="font-size:14px; color:var(--text-secondary);">Tap anywhere on the Rudraksha ring or bottom pad to count each mantra with gentle haptic feedback.</div>
+      </div>
+    </section>
+
+    <!-- 3. BUTTON COMPONENTS -->
+    <div class="section-head" id="buttons">
+      <div>
+        <h2>New Button &amp; Control Components</h2>
+        <p>Consistent 14px squircle geometry for primary actions, 999px pills strictly for compact selectors and status chips.</p>
+      </div>
+    </div>
+
+    <section class="components-grid">
+      <div class="comp-card">
+        <div class="comp-title">Primary &amp; Secondary Actions</div>
+        <div class="comp-desc">High-contrast tactile buttons for main flows</div>
+        <div class="btn-row">
+          <button class="u-btn u-btn-primary" type="button">Begin Sadhana</button>
+          <button class="u-btn u-btn-indigo" type="button">Use Mantra</button>
+          <button class="u-btn u-btn-primary u-btn-disabled" type="button">Disabled</button>
+        </div>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-title">Tonal, Brass Outline &amp; Ghost</div>
+        <div class="comp-desc">Low-noise actions for secondary controls</div>
+        <div class="btn-row">
+          <button class="u-btn u-btn-tonal" type="button">Daily Goal: 108</button>
+          <button class="u-btn u-btn-brass-outline" type="button">3 Malas Done</button>
+          <button class="u-btn u-btn-ghost" type="button">Cancel</button>
+        </div>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-title">Icon, Pill &amp; Destructive</div>
+        <div class="comp-desc">App bar actions, chips, and safe reset triggers</div>
+        <div class="btn-row">
+          <button class="u-btn u-btn-icon" type="button" aria-label="Stats">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+          </button>
+          <button class="u-btn u-btn-tonal u-btn-pill" type="button">ॐ Om Namah Shivaya</button>
+          <button class="u-btn u-btn-danger" type="button">Reset Lifetime</button>
+        </div>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-title">Segmented Control</div>
+        <div class="comp-desc">Used in Stats (Week/Month/Year) &amp; Report Topic</div>
+        <div class="seg-control">
+          <button class="seg-item active" type="button" onclick="selectSeg(this)">Week</button>
+          <button class="seg-item" type="button" onclick="selectSeg(this)">Month</button>
+          <button class="seg-item" type="button" onclick="selectSeg(this)">Year</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ALL 9 MOBILE SCREENS -->
+    <div class="section-head" id="screens">
+      <div>
+        <h2>All 9 Mobile Screens (375×780)</h2>
+        <p>Interactive previews: try tapping the Home counter ring or popping orbs in Bubble Mode.</p>
+      </div>
+    </div>
+
+    <section class="screens-grid">
+
+      <!-- SCREEN 1: SPLASH -->
+      <div class="screen-wrapper">
+        <div class="screen-caption">
+          <h3>1. Splash &amp; Welcome</h3>
+          <span>Asymmetric Bottom Sheet</span>
+        </div>
+        <div class="phone-frame">
+          <div class="notch-pill"></div>
+          <div class="status-bar light-text"><span>5:12</span><span>5G 100%</span></div>
+          <div class="screen-body splash-bg">
+            <div class="splash-art">
+              <!-- Sacred Geometric Mandala SVG -->
+              <svg width="190" height="190" viewBox="0 0 200 200" fill="none">
+                <circle cx="100" cy="100" r="88" stroke="rgba(232,141,79,0.28)" stroke-width="1.5" stroke-dasharray="4 6"/>
+                <circle cx="100" cy="100" r="64" stroke="rgba(232,141,79,0.55)" stroke-width="1.5"/>
+                <circle cx="100" cy="100" r="40" fill="rgba(232,141,79,0.16)" stroke="#E88D4F" stroke-width="2"/>
+                <text x="100" y="114" text-anchor="middle" fill="#FFFBF7" font-family="Eczar, serif" font-size="44" font-weight="700">ॐ</text>
+              </svg>
+              <div style="margin-top:16px; font-size:12px; letter-spacing:3px; color:#E88D4F; font-weight:700;">OM NAMAH SHIVAYA</div>
+            </div>
+            <div class="splash-sheet">
+              <div style="font-family:var(--font-display); font-size:30px; font-weight:700; line-height:1.12; letter-spacing:-0.02em;">
+                Count every mantra in stillness.
+              </div>
+              <p style="font-size:13.5px; color:var(--text-secondary);">
+                A distraction-free 108-bead digital mala with daily goals, streak tracking, and meditative bubble mode.
+              </p>
+              <button class="u-btn u-btn-primary" style="width:100%; padding:15px;" type="button">
+                Get Started
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 2: LANGUAGE SELECTION -->
+      <div class="screen-wrapper">
+        <div class="screen-caption">
+          <h3>2. Language Selection</h3>
+          <span>Native Script Cards</span>
+        </div>
+        <div class="phone-frame">
+          <div class="notch-pill"></div>
+          <div class="status-bar"><span>9:41</span><span>5G 100%</span></div>
+          <div class="screen-body">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:20px;">
+              <button class="u-btn u-btn-icon" type="button">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <span style="font-size:13px; font-weight:700; color:var(--text-secondary);">Step 1 of 1</span>
+            </div>
+
+            <h4 style="font-family:var(--font-display); font-size:28px; font-weight:700; line-height:1.15; margin-bottom:6px;">Choose your language</h4>
+            <p style="font-size:13px; color:var(--text-secondary); margin-bottom:22px;">Mantras and interface adapt to your preferred script.</p>
+
+            <div class="lang-card selected" onclick="selectLang(this)">
+              <div class="lang-glyph">En</div>
+              <div style="flex:1;">
+                <div style="font-weight:800; font-size:15px;">English</div>
+                <div style="font-size:12px; color:var(--text-secondary);">Om Namah Shivaya</div>
+              </div>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
+            </div>
+
+            <div class="lang-card" onclick="selectLang(this)">
+              <div class="lang-glyph">हि</div>
+              <div style="flex:1;">
+                <div style="font-weight:800; font-size:15px;">हिन्दी (Hindi)</div>
+                <div style="font-size:12px; color:var(--text-secondary);">ॐ नमः शिवाय</div>
+              </div>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--border-strong)" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>
+            </div>
+
+            <div class="lang-card" onclick="selectLang(this)">
+              <div class="lang-glyph">ગુ</div>
+              <div style="flex:1;">
+                <div style="font-weight:800; font-size:15px;">ગુજરાતી (Gujarati)</div>
+                <div style="font-size:12px; color:var(--text-secondary);">ૐ નમઃ શિવાય</div>
+              </div>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--border-strong)" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>
+            </div>
+
+            <div style="margin-top:auto;">
+              <button class="u-btn u-btn-primary" style="width:100%; padding:15px;" type="button">Continue to Jap Counter</button>
+              <div style="text-align:center; font-size:11.5px; color:var(--text-muted); margin-top:10px;">Change anytime in Settings</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 3: HOME COUNTER (INTERACTIVE) -->
+      <div class="screen-wrapper">
+        <div class="screen-caption">
+          <h3>3. Home Jap Counter</h3>
+          <span>Ergonomic Thumb-Zone + Ring</span>
+        </div>
+        <div class="phone-frame">
+          <div class="notch-pill"></div>
+          <div class="status-bar"><span>9:41</span><span>5G 100%</span></div>
+          <div class="screen-body">
+            <!-- Header -->
+            <div class="home-header">
+              <div class="mantra-selector-pill">
+                <span style="color:var(--accent-primary);">ॐ</span>
+                <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Om Namah Shivaya</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+              </div>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <div class="streak-chip">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.5 3.5-2 5.5-2 8.5 0 1.7 1.3 3 3 3s3-1.3 3-3c0-1.4-.7-2.6-1.5-3.5 2.5 1.1 4.5 3.8 4.5 7a7 7 0 1 1-14 0c0-4.2 3-7.8 7-12Z"/></svg>
+                  <span>14d</span>
+                </div>
+                <button class="u-btn u-btn-icon" style="width:34px; height:34px; border-radius:10px;" type="button" aria-label="Stats">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Daily Goal Strip -->
+            <div class="goal-strip">
+              <div class="goal-strip-top">
+                <span style="color:var(--text-secondary);">Daily Sadhana</span>
+                <span><strong id="homeToday">42</strong> / 216 &nbsp;·&nbsp; <span style="color:var(--accent-brass);">3 Malas</span></span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="homeGoalBar" style="width:20%;"></div>
+              </div>
+            </div>
+
+            <!-- Interactive 108 Mala Ring -->
+            <div class="mala-stage">
+              <div class="mala-ring-wrap" onclick="incrementDemo()">
+                <svg width="236" height="236" viewBox="0 0 236 236" style="position:absolute; inset:0; transform:rotate(-90deg);">
+                  <circle cx="118" cy="118" r="102" fill="none" stroke="var(--bg-surface-alt)" stroke-width="12"/>
+                  <circle id="malaArc" cx="118" cy="118" r="102" fill="none" stroke="var(--accent-primary)" stroke-width="12" stroke-linecap="round" stroke-dasharray="640.88" stroke-dashoffset="391.6"/>
+                </svg>
+                <div class="mala-center">
+                  <div class="mala-count" id="homeCount">42</div>
+                  <div style="font-size:11.5px; color:var(--text-muted); font-weight:700; margin-top:2px;">OF 108 BEADS</div>
+                  <div class="mala-mantra-live">ॐ नमः शिवाय</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Thumb Tap Pad -->
+            <button class="tap-pad-btn" type="button" onclick="incrementDemo()">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5m0 0-5 5m5-5 5 5"/></svg>
+              Tap to Count Jap
+            </button>
+          </div>
+          <div class="bottom-dock">
+            <div class="dock-item active">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
+              Home
+            </div>
+            <div class="dock-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c2.5 3.5 4 6.5 4 9a4 4 0 1 1-8 0c0-2.5 1.5-5.5 4-9Z"/></svg>
+              Mantra
+            </div>
+            <div class="dock-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="14" r="4"/><circle cx="16" cy="9" r="3"/><circle cx="16" cy="17" r="2"/></svg>
+              Bubble
+            </div>
+            <div class="dock-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+              Settings
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 4: MANTRA LIBRARY -->
+      <div class="screen-wrapper">
+        <div class="screen-caption">
+          <h3>4. Mantra Library</h3>
+          <span>Filter Chips + Inline Composer</span>
+        </div>
+        <div class="phone-frame">
+          <div class="notch-pill"></div>
+          <div class="status-bar"><span>9:41</span><span>5G 100%</span></div>
+          <div class="screen-body">
+            <h4 style="font-family:var(--font-display); font-size:25px; font-weight:700; margin-bottom:10px;">Select Sacred Mantra</h4>
+
+            <div class="chip-scroll">
+              <div class="filter-chip active">All (10)</div>
+              <div class="filter-chip">Panchakshari</div>
+              <div class="filter-chip">Mahamrityunjaya</div>
+              <div class="filter-chip">Short Chants</div>
+            </div>
+
+            <!-- Inline Custom Mantra -->
+            <div class="custom-composer">
+              <div style="font-size:12.5px; font-weight:800;">Custom Mantra</div>
+              <div class="composer-row">
+                <input class="m-input" type="text" placeholder="Type your own mantra..." value="ॐ त्र्यम्बकं यजामहे" />
+                <button class="u-btn u-btn-indigo" style="padding:10px 14px; font-size:12.5px;" type="button">Use</button>
+              </div>
+            </div>
+
+            <!-- Mantra List -->
+            <div class="mantra-row-card active">
+              <div>
+                <div style="font-family:var(--font-display); font-size:17px; font-weight:700;">Om Namah Shivaya</div>
+                <div style="font-size:12px; color:var(--accent-primary); font-weight:600;">ॐ नमः शिवाय · Active</div>
+              </div>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
+            </div>
+
+            <div class="mantra-row-card">
+              <div>
+                <div style="font-family:var(--font-display); font-size:17px; font-weight:700;">Har Har Mahadev</div>
+                <div style="font-size:12px; color:var(--text-secondary);">हर हर महादेव</div>
+              </div>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--border-strong)" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>
+            </div>
+
+            <div class="mantra-row-card">
+              <div>
+                <div style="font-family:var(--font-display); font-size:17px; font-weight:700;">Om Rudraya Namah</div>
+                <div style="font-size:12px; color:var(--text-secondary);">ॐ रुद्राय नमः</div>
+              </div>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--border-strong)" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>
+            </div>
+
+            <div class="mantra-row-card">
+              <div>
+                <div style="font-family:var(--font-display); font-size:17px; font-weight:700;">Jai Mahakal</div>
+                <div style="font-size:12px; color:var(--text-secondary);">जय महाकाल</div>
+              </div>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--border-strong)" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>
+            </div>
+          </div>
+          <div class="bottom-dock">
+            <div class="dock-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
+              Home
+            </div>
+            <div class="dock-item active">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3c2.5 3.5 4 6.5 4 9a4 4 0 1 1-8 0c0-2.5 1.5-5.5 4-9Z"/></svg>
+              Mantra
+            </div>
+            <div class="dock-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="14" r="4"/><circle cx="16" cy="9" r="3"/><circle cx="16" cy="17" r="2"/></svg>
+              Bubble
+            </div>
+            <div class="dock-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+              Settings
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 5: BUBBLE MODE (INTERACTIVE) -->
+      <div class="screen-wrapper">
+        <div class="screen-caption">
+          <h3>5. Bubble Mode</h3>
+          <span>Twilight Diya Orbs + HUD</span>
+        </div>
+        <div class="phone-frame">
+          <div class="notch-pill"></div>
+          <div class="status-bar light-text" style="background:#172338;"><span>9:41</span><span>5G 100%</span></div>
+          <div class="screen-body bubble-canvas">
+            <div class="hud-pill">
+              <div>
+                <div class="hud-val" id="bubbleJap">42</div>
+                <div class="hud-lbl">JAP</div>
+              </div>
+              <div>
+                <div class="hud-val">3</div>
+                <div class="hud-lbl">MALAS</div>
+              </div>
+              <div>
+                <div class="hud-val" id="bubbleGoal">42/216</div>
+                <div class="hud-lbl">DAILY GOAL</div>
+              </div>
+            </div>
+
+            <div class="orb-field">
+              <div class="diya-orb" style="width:106px; height:106px; top:34px; left:24px;" onclick="popOrb(this)">ॐ नमः शिवाय</div>
+              <div class="diya-orb" style="width:94px; height:94px; top:110px; right:26px;" onclick="popOrb(this)">हर हर महादेव</div>
+              <div class="diya-orb" style="width:112px; height:112px; top:220px; left:92px;" onclick="popOrb(this)">Om Namah Shivaya</div>
+              <div class="diya-orb" style="width:90px; height:90px; top:350px; left:22px;" onclick="popOrb(this)">ૐ નમઃ શિવાય</div>
+              <div class="diya-orb" style="width:98px; height:98px; top:370px; right:22px;" onclick="popOrb(this)">जय महाकाल</div>
+            </div>
+
+            <div style="text-align:center; font-size:11.5px; color:#A9B4C4; padding-top:6px;">
+              Tap floating diya orbs to chant &amp; pop
+            </div>
+          </div>
+          <div class="bottom-dock">
+            <div class="dock-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
+              Home
+            </div>
+            <div class="dock-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c2.5 3.5 4 6.5 4 9a4 4 0 1 1-8 0c0-2.5 1.5-5.5 4-9Z"/></svg>
+              Mantra
+            </div>
+            <div class="dock-item active">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="8" cy="14" r="4"/><circle cx="16" cy="9" r="3"/><circle cx="16" cy="17" r="2"/></svg>
+              Bubble
+            </div>
+            <div class="dock-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+              Settings
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 6: STATS & ANALYTICS -->
+      <div class="screen-wrapper">
+        <div class="screen-caption">
+          <h3>6. Sadhana Analytics</h3>
+          <span>28-Day Heatmap + Bento + Chart</span>
+        </div>
+        <div class="phone-frame">
+          <div class="notch-pill"></div>
+          <div class="status-bar"><span>9:41</span><span>5G 100%</span></div>
+          <div class="screen-body">
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+              <button class="u-btn u-btn-icon" style="width:36px; height:36px;" type="button">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <h4 style="font-family:var(--font-display); font-size:22px; font-weight:700;">Sadhana Insights</h4>
+            </div>
+
+            <!-- Bento 2x2 -->
+            <div class="bento-2">
+              <div class="metric-tile">
+                <div class="m-lbl">Lifetime Jap</div>
+                <div class="m-val" style="color:var(--accent-primary);">12,420</div>
+              </div>
+              <div class="metric-tile">
+                <div class="m-lbl">Current Streak</div>
+                <div class="m-val" style="color:var(--accent-brass);">14 Days</div>
+              </div>
+              <div class="metric-tile">
+                <div class="m-lbl">Completed Malas</div>
+                <div class="m-val">115</div>
+              </div>
+              <div class="metric-tile">
+                <div class="m-lbl">This Week</div>
+                <div class="m-val">1,512</div>
+              </div>
+            </div>
+
+            <!-- 28-Day Consistency Heatmap -->
+            <div class="heatmap-card">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:13px; font-weight:800;">28-Day Consistency</span>
+                <span style="font-size:11px; color:var(--text-secondary);">Best: 21 days</span>
+              </div>
+              <div class="heatmap-grid">
+                <div class="heat-cell heat-1"></div><div class="heat-cell heat-2"></div><div class="heat-cell heat-3"></div><div class="heat-cell"></div><div class="heat-cell heat-2"></div><div class="heat-cell heat-3"></div><div class="heat-cell heat-3"></div>
+                <div class="heat-cell heat-2"></div><div class="heat-cell heat-1"></div><div class="heat-cell heat-3"></div><div class="heat-cell heat-3"></div><div class="heat-cell heat-2"></div><div class="heat-cell"></div><div class="heat-cell heat-1"></div>
+                <div class="heat-cell heat-3"></div><div class="heat-cell heat-3"></div><div class="heat-cell heat-2"></div><div class="heat-cell heat-3"></div><div class="heat-cell heat-3"></div><div class="heat-cell heat-2"></div><div class="heat-cell heat-3"></div>
+                <div class="heat-cell heat-2"></div><div class="heat-cell heat-3"></div><div class="heat-cell heat-3"></div><div class="heat-cell heat-3"></div><div class="heat-cell heat-2"></div><div class="heat-cell heat-3"></div><div class="heat-cell heat-3"></div>
+              </div>
+            </div>
+
+            <!-- Bar Chart -->
+            <div class="heatmap-card" style="margin-bottom:0;">
+              <div class="seg-control" style="margin-bottom:4px;">
+                <button class="seg-item active" type="button">Week</button>
+                <button class="seg-item" type="button">Month</button>
+                <button class="seg-item" type="button">Year</button>
+              </div>
+              <div class="chart-bars">
+                <div class="bar-col"><div class="bar-fill" style="height:48%;"></div><span style="font-size:10px; color:var(--text-muted);">M</span></div>
+                <div class="bar-col"><div class="bar-fill" style="height:72%;"></div><span style="font-size:10px; color:var(--text-muted);">T</span></div>
+                <div class="bar-col"><div class="bar-fill" style="height:36%;"></div><span style="font-size:10px; color:var(--text-muted);">W</span></div>
+                <div class="bar-col"><div class="bar-fill" style="height:88%;"></div><span style="font-size:10px; color:var(--text-muted);">T</span></div>
+                <div class="bar-col"><div class="bar-fill" style="height:64%;"></div><span style="font-size:10px; color:var(--text-muted);">F</span></div>
+                <div class="bar-col"><div class="bar-fill" style="height:95%;"></div><span style="font-size:10px; color:var(--text-muted);">S</span></div>
+                <div class="bar-col"><div class="bar-fill today" style="height:54%;"></div><span style="font-size:10px; font-weight:800; color:var(--accent-primary);">S</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 7: SETTINGS -->
+      <div class="screen-wrapper">
+        <div class="screen-caption">
+          <h3>7. Settings</h3>
+          <span>Grouped Inset Sections</span>
+        </div>
+        <div class="phone-frame">
+          <div class="notch-pill"></div>
+          <div class="status-bar"><span>9:41</span><span>5G 100%</span></div>
+          <div class="screen-body">
+            <h4 style="font-family:var(--font-display); font-size:25px; font-weight:700; margin-bottom:14px;">Settings</h4>
+
+            <div class="settings-group">
+              <div class="set-row">
+                <div class="set-left"><div class="set-icon">🎯</div>Daily Goal</div>
+                <span style="color:var(--accent-primary); font-weight:800;">216 ›</span>
+              </div>
+              <div class="set-row">
+                <div class="set-left"><div class="set-icon">अ</div>Language</div>
+                <span style="color:var(--text-secondary); font-size:12.5px;">English ›</span>
+              </div>
+              <div class="set-row">
+                <div class="set-left"><div class="set-icon">☾</div>Dark Mode</div>
+                <div class="switch-pill"><div class="switch-knob"></div></div>
+              </div>
+            </div>
+
+            <div class="settings-group">
+              <div class="set-row">
+                <div class="set-left"><div class="set-icon">★</div>Rate App</div>
+                <span style="color:var(--text-muted);">›</span>
+              </div>
+              <div class="set-row">
+                <div class="set-left"><div class="set-icon">↗</div>Share with Devotees</div>
+                <span style="color:var(--text-muted);">›</span>
+              </div>
+              <div class="set-row">
+                <div class="set-left"><div class="set-icon">!</div>Report Issue</div>
+                <span style="color:var(--text-muted);">›</span>
+              </div>
+              <div class="set-row">
+                <div class="set-left"><div class="set-icon">§</div>Privacy Policy</div>
+                <span style="color:var(--text-muted);">›</span>
+              </div>
+            </div>
+
+            <div class="settings-group">
+              <div class="set-row" style="color:var(--danger);">
+                <div class="set-left">
+                  <div class="set-icon" style="background:var(--danger-soft); color:var(--danger);">↺</div>
+                  Reset Counter
+                </div>
+                <span>›</span>
+              </div>
+            </div>
+
+            <div style="text-align:center; font-size:11.5px; color:var(--text-muted); margin-top:4px;">
+              Version 1.0.5 (12) · Om Namah Shivaya
+            </div>
+          </div>
+          <div class="bottom-dock">
+            <div class="dock-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
+              Home
+            </div>
+            <div class="dock-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c2.5 3.5 4 6.5 4 9a4 4 0 1 1-8 0c0-2.5 1.5-5.5 4-9Z"/></svg>
+              Mantra
+            </div>
+            <div class="dock-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="14" r="4"/><circle cx="16" cy="9" r="3"/><circle cx="16" cy="17" r="2"/></svg>
+              Bubble
+            </div>
+            <div class="dock-item active">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+              Settings
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 8: REPORT ISSUE -->
+      <div class="screen-wrapper">
+        <div class="screen-caption">
+          <h3>8. Report Issue &amp; Feedback</h3>
+          <span>Segmented Topic + Form</span>
+        </div>
+        <div class="phone-frame">
+          <div class="notch-pill"></div>
+          <div class="status-bar"><span>9:41</span><span>5G 100%</span></div>
+          <div class="screen-body">
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:18px;">
+              <button class="u-btn u-btn-icon" style="width:36px; height:36px;" type="button">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <h4 style="font-family:var(--font-display); font-size:22px; font-weight:700;">Share Feedback</h4>
+            </div>
+
+            <div style="font-size:12.5px; font-weight:800; margin-bottom:8px;">Select Topic</div>
+            <div class="seg-control" style="margin-bottom:18px;">
+              <button class="seg-item active" type="button">App Suggestion</button>
+              <button class="seg-item" type="button">Report Bug</button>
+            </div>
+
+            <div style="font-size:12.5px; font-weight:800; margin-bottom:8px;">Describe in detail</div>
+            <textarea class="m-input" rows="7" style="width:100%; resize:none; flex:none;" placeholder="Minimum 10 characters...">Would love an optional gentle temple bell chime after completing 108 beads.</textarea>
+            <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-muted); margin-top:6px;">
+              <span>Opens mail client</span>
+              <span>76 / 500</span>
+            </div>
+
+            <div style="margin-top:auto;">
+              <button class="u-btn u-btn-primary" style="width:100%; padding:15px;" type="button">Send Report</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 9: GOAL & RESET BOTTOM SHEETS -->
+      <div class="screen-wrapper">
+        <div class="screen-caption">
+          <h3>9. Daily Goal &amp; Reset Sheet</h3>
+          <span>Tactile Bottom Sheet Modal</span>
+        </div>
+        <div class="phone-frame">
+          <div class="notch-pill"></div>
+          <div class="status-bar"><span>9:41</span><span>5G 100%</span></div>
+          <div class="screen-body sheet-backdrop">
+            <div class="bottom-sheet">
+              <div class="sheet-handle"></div>
+              <h4 style="font-family:var(--font-display); font-size:22px; font-weight:700;">Set Daily Goal</h4>
+              <p style="font-size:12.5px; color:var(--text-secondary);">Choose your daily mantra target (1 Mala = 108)</p>
+
+              <div class="goal-grid">
+                <div class="goal-chip">108<br><span style="font-size:10px; font-weight:600; color:var(--text-muted);">1 Mala</span></div>
+                <div class="goal-chip selected">216<br><span style="font-size:10px; font-weight:700;">2 Malas</span></div>
+                <div class="goal-chip">324<br><span style="font-size:10px; font-weight:600; color:var(--text-muted);">3 Malas</span></div>
+                <div class="goal-chip">540<br><span style="font-size:10px; font-weight:600; color:var(--text-muted);">5 Malas</span></div>
+                <div class="goal-chip">1080<br><span style="font-size:10px; font-weight:600; color:var(--text-muted);">10 Malas</span></div>
+                <div class="goal-chip">2160<br><span style="font-size:10px; font-weight:600; color:var(--text-muted);">20 Malas</span></div>
+              </div>
+
+              <div style="border-top:1px solid var(--border-hairline); padding-top:14px; margin-top:6px;">
+                <div style="font-size:12px; font-weight:800; color:var(--text-secondary); margin-bottom:10px;">RESET OPTIONS</div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                  <button class="u-btn u-btn-tonal" style="padding:11px; font-size:12.5px;" type="button">Reset Today</button>
+                  <button class="u-btn u-btn-danger" style="padding:11px; font-size:12.5px;" type="button">Reset Lifetime</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <div class="toast-copy" id="toastCopy">Copied hex!</div>
+
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      document.getElementById('themeLabel').textContent = isDark ? 'Switch to Dark' : 'Switch to Light';
+    }
+
+    function copyHex(hex) {
+      navigator.clipboard?.writeText(hex);
+      const toast = document.getElementById('toastCopy');
+      toast.textContent = `Copied ${hex}`;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 1500);
+    }
+
+    function selectSeg(el) {
+      el.parentElement.querySelectorAll('.seg-item').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function selectLang(el) {
+      el.parentElement.querySelectorAll('.lang-card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    let demoCount = 42;
+    const circumference = 2 * Math.PI * 102;
+    function incrementDemo() {
+      demoCount = demoCount >= 108 ? 1 : demoCount + 1;
+      document.getElementById('homeCount').textContent = demoCount;
+      document.getElementById('homeToday').textContent = demoCount;
+      document.getElementById('bubbleJap').textContent = demoCount;
+      document.getElementById('bubbleGoal').textContent = `${demoCount}/216`;
+      document.getElementById('homeGoalBar').style.width = `${Math.min(100, (demoCount / 216) * 100)}%`;
+      const offset = circumference - (demoCount / 108) * circumference;
+      document.getElementById('malaArc').style.strokeDashoffset = offset.toFixed(1);
+    }
+
+    function popOrb(orb) {
+      orb.style.transform = 'scale(1.25)';
+      orb.style.opacity = '0';
+      incrementDemo();
+      setTimeout(() => {
+        orb.style.transform = 'scale(1)';
+        orb.style.opacity = '1';
+      }, 700);
+    }
+  </script>
+</body>
+</html>
